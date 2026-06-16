@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scientific Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="calculator" id="calculator">
+      <header class="calc-header">
+        <button
+          type="button"
+          class="btn-toggle-history"
+          data-action="toggle-history"
+          aria-expanded="false"
+          aria-controls="history-panel"
+          aria-label="Toggle calculation history"
+        >
+          <svg class="history-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 8v5l3.5 2.1.75-1.23-2.75-1.62V8H12z" fill="currentColor"/>
+            <path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-2.05-4.95L15 9h5V4l-2.02 2.02A8.96 8.96 0 0 0 12 3z" fill="currentColor"/>
+          </svg>
+          History
+        </button>
+
+        <button
+          type="button"
+          class="btn-toggle-sci"
+          data-action="toggle-sci"
+          aria-expanded="false"
+          aria-controls="sci-panel"
+          aria-label="Toggle scientific functions"
+        >fx</button>
+      </header>
+
+      <div class="display" id="display" aria-live="polite" aria-label="Calculator display">0</div>
+
+      <div class="sci-panel" id="sci-panel" aria-hidden="true">
+        <div class="sci-panel-inner">
+          <div class="sci-keypad">
+            <button type="button" class="btn btn-science" data-action="unary" data-fn="sin">sin</button>
+            <button type="button" class="btn btn-science" data-action="unary" data-fn="cos">cos</button>
+            <button type="button" class="btn btn-science" data-action="unary" data-fn="tan">tan</button>
+            <button type="button" class="btn btn-science" data-action="unary" data-fn="log">log</button>
+
+            <button type="button" class="btn btn-science" data-action="unary" data-fn="ln">ln</button>
+            <button type="button" class="btn btn-science" data-action="unary" data-fn="sqrt">√</button>
+            <button type="button" class="btn btn-science btn-operator" data-value="^">x<sup>y</sup></button>
+            <button type="button" class="btn btn-science" data-action="percent">%</button>
+
+            <button type="button" class="btn btn-science" data-action="negate" aria-label="Toggle sign">+/−</button>
+            <button type="button" class="btn btn-science" data-action="constant" data-value="pi">π</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="keypad">
+        <button type="button" class="btn btn-function" data-action="clear">C</button>
+        <button type="button" class="btn btn-function" data-action="backspace" aria-label="Backspace">⌫</button>
+        <button type="button" class="btn btn-operator" data-value="/">/</button>
+        <button type="button" class="btn btn-operator" data-value="*">×</button>
+
+        <button type="button" class="btn btn-number" data-value="7">7</button>
+        <button type="button" class="btn btn-number" data-value="8">8</button>
+        <button type="button" class="btn btn-number" data-value="9">9</button>
+        <button type="button" class="btn btn-operator" data-value="-">−</button>
+
+        <button type="button" class="btn btn-number" data-value="4">4</button>
+        <button type="button" class="btn btn-number" data-value="5">5</button>
+        <button type="button" class="btn btn-number" data-value="6">6</button>
+        <button type="button" class="btn btn-operator" data-value="+">+</button>
+
+        <button type="button" class="btn btn-number" data-value="1">1</button>
+        <button type="button" class="btn btn-number" data-value="2">2</button>
+        <button type="button" class="btn btn-number" data-value="3">3</button>
+        <button type="button" class="btn btn-equals" data-action="equals">=</button>
+
+        <button type="button" class="btn btn-number btn-zero" data-value="0">0</button>
+        <button type="button" class="btn btn-number" data-value=".">.</button>
+      </div>
+    </main>
+
+    <aside class="history-panel" id="history-panel" aria-hidden="true">
+      <div class="history-panel-inner">
+        <header class="history-header">
+          <h2 class="history-title">History</h2>
+          <button type="button" class="btn-clear-history" data-action="clear-history">Clear History</button>
+        </header>
+
+        <ul class="history-list" id="history-list" aria-label="Calculation history"></ul>
+      </div>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,553 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-page: #0f0f12;
+  --bg-calc: #1a1a22;
+  --bg-display: #0d0d10;
+  --text-display: #f0f0f5;
+  --text-muted: #8a8a9a;
+
+  --btn-number: #2a2a36;
+  --btn-number-hover: #353545;
+  --btn-number-active: #404052;
+
+  --btn-operator: #3d2f5c;
+  --btn-operator-hover: #4a3a6e;
+  --btn-operator-active: #574580;
+
+  --btn-function: #3a2a2a;
+  --btn-function-hover: #4a3535;
+  --btn-function-active: #5a4040;
+
+  --btn-equals: #4a6fa5;
+  --btn-equals-hover: #5a82b8;
+  --btn-equals-active: #6a95cc;
+
+  --btn-science: #1e3a38;
+  --btn-science-hover: #284a47;
+  --btn-science-active: #325a56;
+  --accent-science: #3d9e8f;
+  --accent-history: #6b8cae;
+
+  --bg-history: #15151c;
+
+  --shadow-calc: 0 24px 48px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-btn: 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-btn-active: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+
+  --radius-calc: 20px;
+  --radius-btn: 14px;
+  --gap: 10px;
+  --transition-panel: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1rem;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg-page);
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(74, 111, 165, 0.12) 0%, transparent 60%);
+  color: var(--text-display);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- App shell (calculator + history sidebar) ----------------------------- */
+
+.app-shell {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  max-width: 100%;
+}
+
+.calculator {
+  width: min(340px, calc(100vw - 2rem));
+  padding: 1.5rem;
+  background: var(--bg-calc);
+  border-radius: var(--radius-calc);
+  box-shadow: var(--shadow-calc);
+  transition: width var(--transition-panel), padding var(--transition-panel);
+}
+
+.calculator.scientific-mode {
+  background-image: linear-gradient(180deg, rgba(61, 158, 143, 0.06) 0%, transparent 120px);
+}
+
+/* --- Header toggles (History + fx) ---------------------------------------- */
+
+.calc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.btn-toggle-history,
+.btn-toggle-sci {
+  appearance: none;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-toggle-history {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid rgba(107, 140, 174, 0.25);
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8rem;
+  color: var(--accent-history);
+  background: rgba(107, 140, 174, 0.08);
+}
+
+.history-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.btn-toggle-history:hover {
+  background: rgba(107, 140, 174, 0.16);
+  border-color: rgba(107, 140, 174, 0.45);
+}
+
+.btn-toggle-history:active,
+.btn-toggle-history.pressed {
+  transform: scale(0.96);
+  background: rgba(107, 140, 174, 0.22);
+}
+
+.app-shell.history-open .btn-toggle-history {
+  color: #0f0f12;
+  background: var(--accent-history);
+  border-color: var(--accent-history);
+}
+
+.btn-toggle-sci {
+  appearance: none;
+  border: 1px solid rgba(61, 158, 143, 0.25);
+  cursor: pointer;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  letter-spacing: 0.04em;
+  color: var(--accent-science);
+  background: rgba(61, 158, 143, 0.08);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-toggle-sci:hover {
+  background: rgba(61, 158, 143, 0.16);
+  border-color: rgba(61, 158, 143, 0.45);
+}
+
+.btn-toggle-sci:active,
+.btn-toggle-sci.pressed {
+  transform: scale(0.96);
+  background: rgba(61, 158, 143, 0.22);
+}
+
+.calculator.scientific-mode .btn-toggle-sci {
+  color: #0f0f12;
+  background: var(--accent-science);
+  border-color: var(--accent-science);
+}
+
+/* --- Display -------------------------------------------------------------- */
+
+.display {
+  width: 100%;
+  min-height: 5rem;
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  background: var(--bg-display);
+  border-radius: var(--radius-btn);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
+  font-size: clamp(2rem, 8vw, 2.75rem);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  text-align: right;
+  word-break: break-all;
+  overflow: hidden;
+  color: var(--text-display);
+  transition: margin-bottom var(--transition-panel);
+}
+
+/* --- Scientific panel (expand / collapse) ------------------------------- */
+
+.sci-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-bottom: 0;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--transition-panel),
+    opacity 0.3s ease,
+    margin-bottom var(--transition-panel);
+}
+
+.calculator.scientific-mode .sci-panel {
+  grid-template-rows: 1fr;
+  margin-bottom: var(--gap);
+  opacity: 1;
+}
+
+.sci-panel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.sci-keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  padding-top: 2px;
+}
+
+/* --- Standard keypad ------------------------------------------------------ */
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+}
+
+/* --- Shared button styles ------------------------------------------------- */
+
+.btn {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  height: 4rem;
+  border-radius: var(--radius-btn);
+  font-size: 1.35rem;
+  font-weight: 500;
+  font-family: inherit;
+  color: var(--text-display);
+  background: var(--btn-number);
+  box-shadow: var(--shadow-btn);
+  transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover {
+  background: var(--btn-number-hover);
+}
+
+.btn:active,
+.btn.pressed {
+  background: var(--btn-number-active);
+  box-shadow: var(--shadow-btn-active);
+  transform: scale(0.97);
+}
+
+.btn:focus-visible {
+  outline: 2px solid rgba(74, 111, 165, 0.7);
+  outline-offset: 2px;
+}
+
+.btn-number {
+  background: var(--btn-number);
+}
+
+.btn-number:hover {
+  background: var(--btn-number-hover);
+}
+
+.btn-number:active,
+.btn-number.pressed {
+  background: var(--btn-number-active);
+}
+
+.btn-operator {
+  background: var(--btn-operator);
+  font-size: 1.5rem;
+}
+
+.btn-operator:hover {
+  background: var(--btn-operator-hover);
+}
+
+.btn-operator:active,
+.btn-operator.pressed {
+  background: var(--btn-operator-active);
+}
+
+.btn-function {
+  background: var(--btn-function);
+  font-size: 1.15rem;
+}
+
+.btn-function:hover {
+  background: var(--btn-function-hover);
+}
+
+.btn-function:active,
+.btn-function.pressed {
+  background: var(--btn-function-active);
+}
+
+.btn-equals {
+  background: var(--btn-equals);
+  font-size: 1.5rem;
+  grid-row: span 2;
+}
+
+.btn-equals:hover {
+  background: var(--btn-equals-hover);
+}
+
+.btn-equals:active,
+.btn-equals.pressed {
+  background: var(--btn-equals-active);
+}
+
+.btn-zero {
+  grid-column: span 2;
+}
+
+/* --- Scientific function buttons ------------------------------------------ */
+
+.btn-science {
+  height: 3.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #c8ebe6;
+  background: var(--btn-science);
+  box-shadow: var(--shadow-btn), inset 0 0 0 1px rgba(61, 158, 143, 0.12);
+}
+
+.btn-science:hover {
+  background: var(--btn-science-hover);
+}
+
+.btn-science:active,
+.btn-science.pressed {
+  background: var(--btn-science-active);
+}
+
+.btn-science.btn-operator {
+  font-size: 1.1rem;
+}
+
+.btn-science.btn-operator sup {
+  font-size: 0.65em;
+  vertical-align: super;
+}
+
+/* --- History sidebar ------------------------------------------------------ */
+
+.history-panel {
+  width: 0;
+  min-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition:
+    width var(--transition-panel),
+    opacity 0.35s ease,
+    margin-left var(--transition-panel);
+}
+
+.app-shell.history-open .history-panel {
+  width: min(280px, calc(100vw - 2rem));
+  margin-left: 1rem;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.history-panel-inner {
+  width: min(280px, calc(100vw - 2rem));
+  max-height: min(640px, calc(100vh - 2rem));
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  background: var(--bg-history);
+  border-radius: var(--radius-calc);
+  box-shadow: var(--shadow-calc);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.history-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-display);
+}
+
+.btn-clear-history {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  padding: 0.35rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-clear-history:hover {
+  color: #f0b4b4;
+  background: rgba(240, 100, 100, 0.1);
+  border-color: rgba(240, 100, 100, 0.25);
+}
+
+.history-list {
+  flex: 1;
+  min-height: 0;
+  max-height: min(520px, calc(100vh - 10rem));
+  overflow-y: auto;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-right: 0.15rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(107, 140, 174, 0.45) transparent;
+}
+
+.history-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+  background: rgba(107, 140, 174, 0.45);
+  border-radius: 999px;
+}
+
+.history-empty {
+  padding: 2rem 0.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.history-item {
+  cursor: pointer;
+  padding: 0.75rem 0.85rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid transparent;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.history-item:hover {
+  background: rgba(107, 140, 174, 0.12);
+  border-color: rgba(107, 140, 174, 0.2);
+}
+
+.history-item:active {
+  transform: scale(0.98);
+}
+
+.history-expression {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+  word-break: break-all;
+}
+
+.history-result {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-display);
+  word-break: break-all;
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .history-panel {
+    width: 100% !important;
+    max-height: 0;
+    margin-left: 0 !important;
+    transition:
+      max-height var(--transition-panel),
+      opacity 0.35s ease,
+      margin-top var(--transition-panel);
+  }
+
+  .app-shell.history-open .history-panel {
+    max-height: 320px;
+    margin-top: 1rem;
+  }
+
+  .history-panel-inner {
+    width: min(340px, calc(100vw - 2rem));
+    max-height: 300px;
+  }
+
+  .history-list {
+    max-height: 200px;
+  }
+}
+
+@media (max-width: 360px) {
+  .calculator {
+    padding: 1rem;
+  }
+
+  .btn {
+    height: 3.5rem;
+    font-size: 1.2rem;
+  }
+
+  .btn-science {
+    height: 2.85rem;
+    font-size: 0.85rem;
+  }
+
+  .display {
+    min-height: 4.25rem;
+    font-size: 2rem;
+  }
+}
