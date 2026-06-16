@@ -61,3 +61,5 @@ This project was built efficiently using **AI-assisted pair programming via [Cur
 ## License
 
 Free to use, modify, and learn from. Enjoy calculating!
+
+🚀 **[Launch Live App on GitHub Pages](https://solomonnaraine.github.io/calculator/)**
